@@ -1,0 +1,25 @@
+{
+  "carte": {
+    "image": "assets/leonida.svg",
+    "largeur": 1000,
+    "hauteur": 1000
+  },
+  "categories": [
+    { "id": "missions",     "nom": "Missions",        "couleur": "#e74c3c", "icone": "★" },
+    { "id": "planques",     "nom": "Planques",        "couleur": "#3498db", "icone": "⌂" },
+    { "id": "collectibles", "nom": "Objets à collecter", "couleur": "#f1c40f", "icone": "◆" },
+    { "id": "activites",    "nom": "Activités",       "couleur": "#2ecc71", "icone": "●" },
+    { "id": "magasins",     "nom": "Magasins",        "couleur": "#9b59b6", "icone": "$" },
+    { "id": "vehicules",    "nom": "Véhicules rares", "couleur": "#e67e22", "icone": "▲" }
+  ],
+  "lieux": [
+    { "id": "ex-001", "categorie": "missions",     "nom": "Exemple : première mission", "description": "Point d'exemple à remplacer par tes vraies données.", "x": 715, "y": 600 },
+    { "id": "ex-002", "categorie": "planques",     "nom": "Exemple : planque en ville", "description": "Point d'exemple.", "x": 690, "y": 640 },
+    { "id": "ex-003", "categorie": "collectibles", "nom": "Exemple : objet dans les marais", "description": "Point d'exemple.", "x": 540, "y": 620 },
+    { "id": "ex-004", "categorie": "collectibles", "nom": "Exemple : objet sur une île", "description": "Point d'exemple.", "x": 420, "y": 900 },
+    { "id": "ex-005", "categorie": "activites",    "nom": "Exemple : course au bord du lac", "description": "Point d'exemple.", "x": 560, "y": 300 },
+    { "id": "ex-006", "categorie": "magasins",     "nom": "Exemple : magasin à Ambrosia", "description": "Point d'exemple.", "x": 495, "y": 200 },
+    { "id": "ex-007", "categorie": "vehicules",    "nom": "Exemple : voiture au port", "description": "Point d'exemple.", "x": 190, "y": 215 },
+    { "id": "ex-008", "categorie": "activites",    "nom": "Exemple : randonnée en montagne", "description": "Point d'exemple.", "x": 300, "y": 110 }
+  ]
+}

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <radialGradient id="sea" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#1b4f72"/>
+      <stop offset="1" stop-color="#0b2236"/>
+    </radialGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f6b3a"/>
+      <stop offset="1" stop-color="#5c8a45"/>
+    </linearGradient>
+    <pattern id="swamp" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#4d6b3c"/>
+      <path d="M2 10 q3 -4 6 0 M8 4 q3 -4 6 0" stroke="#6f9156" stroke-width="1.4" fill="none"/>
+    </pattern>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#ffffff" stroke-opacity=".05"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#sea)"/>
+  <rect width="1000" height="1000" fill="url(#grid)"/>
+  <!-- Continent (forme stylisée originale) -->
+  <path d="M120 60 L880 60 L880 150 Q820 170 790 230 Q760 300 770 380 Q790 470 760 560 Q735 640 700 700 Q660 760 610 790 Q560 810 520 780 Q470 740 440 670 Q410 600 380 540 Q340 470 300 430 Q250 390 230 330 Q215 270 180 230 Q140 190 120 150 Z"
+        fill="url(#land)" stroke="#d9c38a" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Lac central -->
+  <path d="M520 300 Q580 280 610 320 Q630 370 590 395 Q540 410 510 375 Q495 330 520 300Z" fill="#2a6f97" stroke="#8fc1d6" stroke-width="2"/>
+  <!-- Marécages (Grassrivers) -->
+  <path d="M450 560 Q520 520 600 560 Q660 600 640 680 Q610 740 550 740 Q490 720 465 660 Q445 610 450 560Z" fill="url(#swamp)" opacity=".9"/>
+  <!-- Montagne (Mount Kalaga) -->
+  <g fill="#7a6a55" stroke="#e8e0cf" stroke-width="2">
+    <path d="M250 130 L290 70 L330 130 Z"/><path d="M300 140 L345 75 L390 140 Z"/><path d="M215 150 L248 100 L282 150Z"/>
+  </g>
+  <!-- Zone urbaine (Vice City) -->
+  <g fill="#c9c2b4" opacity=".85">
+    <rect x="690" y="560" width="22" height="22"/><rect x="716" y="560" width="18" height="30"/><rect x="690" y="586" width="40" height="16"/>
+    <rect x="700" y="610" width="26" height="20"/><rect x="730" y="596" width="14" height="28"/><rect x="672" y="604" width="22" height="24"/>
+    <rect x="684" y="634" width="30" height="18"/><rect x="718" y="636" width="18" height="18"/>
+  </g>
+  <!-- Ville portuaire (Port Gellhorn) -->
+  <g fill="#c9c2b4" opacity=".8"><rect x="170" y="200" width="20" height="16"/><rect x="194" y="196" width="16" height="22"/><rect x="176" y="220" width="30" height="12"/></g>
+  <!-- Ambrosia -->
+  <g fill="#c9c2b4" opacity=".8"><rect x="470" y="180" width="18" height="18"/><rect x="492" y="184" width="22" height="14"/><rect x="478" y="202" width="26" height="12"/></g>
+  <!-- Îles (Leonida Keys) -->
+  <g fill="#e0cf98" stroke="#d9c38a" stroke-width="2">
+    <ellipse cx="560" cy="850" rx="34" ry="12" transform="rotate(-18 560 850)"/>
+    <ellipse cx="490" cy="880" rx="28" ry="10" transform="rotate(-12 490 880)"/>
+    <ellipse cx="420" cy="900" rx="30" ry="9" transform="rotate(-6 420 900)"/>
+    <ellipse cx="345" cy="912" rx="24" ry="8"/>
+    <ellipse cx="275" cy="918" rx="20" ry="7"/>
+    <ellipse cx="830" cy="640" rx="18" ry="40" transform="rotate(15 830 640)"/>
+  </g>
+  <!-- Routes -->
+  <g fill="none" stroke="#f2e6b8" stroke-opacity=".55" stroke-width="3" stroke-dasharray="10 6">
+    <path d="M190 215 Q340 200 490 195 Q640 190 790 210"/>
+    <path d="M490 200 Q520 300 560 420 Q600 520 700 600"/>
+    <path d="M560 420 Q450 470 380 540"/>
+    <path d="M700 620 Q640 760 560 850 Q480 885 275 918"/>
+  </g>
+  <!-- Noms de régions -->
+  <g font-family="Georgia, serif" font-style="italic" fill="#fff7dd" fill-opacity=".85" text-anchor="middle" stroke="#0b2236" stroke-width="3" paint-order="stroke">
+    <text x="310" y="170" font-size="22">Mount Kalaga</text>
+    <text x="190" y="260" font-size="20">Port Gellhorn</text>
+    <text x="495" y="245" font-size="20">Ambrosia</text>
+    <text x="550" y="650" font-size="22">Grassrivers</text>
+    <text x="715" y="690" font-size="30">Vice City</text>
+    <text x="420" y="960" font-size="22">Leonida Keys</text>
+    <text x="500" y="480" font-size="44" letter-spacing="10" fill-opacity=".35">LEONIDA</text>
+  </g>
+  <text x="980" y="990" font-family="sans-serif" font-size="11" fill="#fff" fill-opacity=".4" text-anchor="end">Carte stylisée non officielle — remplaçable dans config</text>
+</svg>

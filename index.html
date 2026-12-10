@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon suivi GTA 6 — Leonida</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌴</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="panneau">
+    <header>
+      <h1>Leonida <span>mon suivi</span></h1>
+      <div class="global">
+        <div class="barre"><div id="barre-globale"></div></div>
+        <p id="texte-global">0 / 0</p>
+      </div>
+    </header>
+
+    <input id="recherche" type="search" placeholder="Rechercher un lieu…">
+    <label class="option"><input type="checkbox" id="masquer-trouves"> Masquer ce que j'ai trouvé</label>
+
+    <div class="actions-cat">
+      <button id="tout-afficher">Tout afficher</button>
+      <button id="tout-masquer">Tout masquer</button>
+    </div>
+    <ul id="categories"></ul>
+
+    <section class="outils">
+      <h2>Outils</h2>
+      <label class="option"><input type="checkbox" id="mode-ajout"> Mode ajout : clique sur la carte pour créer un marqueur</label>
+      <div class="boutons">
+        <button id="exporter">Exporter ma progression</button>
+        <label class="bouton">Importer<input type="file" id="importer" accept="application/json" hidden></label>
+        <button id="reinitialiser" class="danger">Tout réinitialiser</button>
+      </div>
+      <p class="aide">Ta progression est enregistrée dans ce navigateur. Exporte-la pour la garder ou la passer sur un autre appareil.</p>
+    </section>
+    <footer>Site perso non officiel, sans lien avec Rockstar Games.</footer>
+  </aside>
+  <button id="bascule-panneau" aria-label="Afficher le panneau">☰</button>
+  <main id="carte"></main>
+
+  <dialog id="dialogue-ajout">
+    <form method="dialog">
+      <h3>Nouveau marqueur</h3>
+      <label>Nom <input name="nom" required></label>
+      <label>Catégorie <select name="categorie"></select></label>
+      <label>Note <textarea name="description" rows="2"></textarea></label>
+      <p class="coords"></p>
+      <menu><button value="annuler" formnovalidate>Annuler</button><button value="ok" class="primaire">Ajouter</button></menu>
+    </form>
+  </dialog>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
