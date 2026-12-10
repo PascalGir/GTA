@@ -48,7 +48,7 @@ const L$ = window.L;
     div.className = "popup";
     div.innerHTML = `
       <h4>${echap(lieu.nom)}</h4>
-      <div class="cat">${echap(c ? c.nom : lieu.categorie)}${perso ? " · ajouté par moi" : ""}</div>
+      <div class="cat">${echap(c ? c.nom : lieu.categorie)}${lieu.region ? " · " + echap(lieu.region) : ""}${perso ? " · ajouté par moi" : ""}</div>
       ${lieu.description ? `<p>${echap(lieu.description)}</p>` : ""}
       <label class="ligne"><input type="checkbox" ${etat.trouves[lieu.id] ? "checked" : ""}> Trouvé / terminé</label>
       <div class="ligne">
@@ -74,6 +74,7 @@ const L$ = window.L;
     sauver();
     const m = marqueurs.get(id);
     if (m) m.setIcon(icone(m.lieu));
+    if (m && m.isPopupOpen()) { const cb = m.getPopup().getElement()?.querySelector("input"); if (cb) cb.checked = valeur; }
     rafraichirCompteurs();
     if (etat.masquerTrouves && valeur) { carte.closePopup(); rafraichirMarqueurs(); }
   }
@@ -87,11 +88,12 @@ const L$ = window.L;
     return true;
   }
 
+  const aPosition = (l) => Number.isFinite(l.x) && Number.isFinite(l.y);
   function rafraichirMarqueurs() {
     calque.clearLayers();
     marqueurs.clear();
     for (const lieu of tousLieux()) {
-      if (!visible(lieu)) continue;
+      if (!aPosition(lieu) || !visible(lieu)) continue;
       const m = L$.marker(versLatLng(lieu.x, lieu.y), { icon: icone(lieu), title: lieu.nom });
       m.lieu = lieu;
       m.bindPopup(() => contenuPopup(lieu));
@@ -101,6 +103,7 @@ const L$ = window.L;
   }
 
   const ulCats = document.getElementById("categories");
+  const ouvertes = new Set();
   function rafraichirCompteurs() {
     const lieux = tousLieux();
     const total = lieux.length;
@@ -109,21 +112,49 @@ const L$ = window.L;
     document.getElementById("texte-global").textContent = `${faits} / ${total} terminés (${total ? Math.round((100 * faits) / total) : 0} %)`;
 
     ulCats.innerHTML = "";
+    const q = recherche.value.trim().toLowerCase();
     for (const c of donnees.categories) {
       const liste = lieux.filter((l) => l.categorie === c.id);
       const n = liste.filter((l) => etat.trouves[l.id]).length;
       const li = document.createElement("li");
-      li.className = etat.masquees.includes(c.id) ? "masquee" : "";
-      li.title = "Cliquer pour afficher / masquer";
+      li.className = (etat.masquees.includes(c.id) ? "masquee " : "") + (ouvertes.has(c.id) ? "ouverte" : "");
       li.innerHTML = `
-        <span class="pastille" style="background:${c.couleur}">${c.icone}</span>
-        <span class="nom">${echap(c.nom)}</span>
+        <span class="pastille" style="background:${c.couleur}" title="Afficher / masquer sur la carte">${c.icone}</span>
+        <span class="nom" title="Voir la liste">${echap(c.nom)} <small>${ouvertes.has(c.id) ? "▾" : "▸"}</small></span>
         <span class="compte">${n} / ${liste.length}</span>
         <div class="mini"><div style="width:${liste.length ? (100 * n) / liste.length : 0}%;background:${c.couleur}"></div></div>`;
-      li.addEventListener("click", () => {
+      li.querySelector(".pastille").addEventListener("click", () => {
         etat.masquees = etat.masquees.includes(c.id) ? etat.masquees.filter((x) => x !== c.id) : [...etat.masquees, c.id];
         sauver(); rafraichir();
       });
+      li.querySelector(".nom").addEventListener("click", () => {
+        ouvertes.has(c.id) ? ouvertes.delete(c.id) : ouvertes.add(c.id);
+        rafraichirCompteurs();
+      });
+      if (ouvertes.has(c.id)) {
+        const sous = document.createElement("ul");
+        sous.className = "items";
+        const tries = liste
+          .filter((l) => !q || `${l.nom} ${l.region || ""} ${l.description || ""}`.toLowerCase().includes(q))
+          .sort((a, b) => (a.region || "~").localeCompare(b.region || "~") || a.nom.localeCompare(b.nom));
+        if (!tries.length) sous.innerHTML = '<li class="vide">Rien ici pour l\'instant.</li>';
+        for (const l of tries) {
+          const item = document.createElement("li");
+          item.className = etat.trouves[l.id] ? "fait" : "";
+          item.innerHTML = `<label><input type="checkbox" ${etat.trouves[l.id] ? "checked" : ""}> <span>${echap(l.nom)}${l.region ? `<em>${echap(l.region)}</em>` : ""}</span></label>${aPosition(l) ? '<button title="Voir sur la carte">📍</button>' : ""}`;
+          item.querySelector("input").addEventListener("change", (e) => basculer(l.id, e.target.checked));
+          const voir = item.querySelector("button");
+          if (voir) voir.addEventListener("click", () => {
+            if (etat.masquees.includes(l.categorie)) { etat.masquees = etat.masquees.filter((x) => x !== l.categorie); sauver(); rafraichir(); }
+            if (!marqueurs.has(l.id)) { etat.masquerTrouves = false; masquerTrouves.checked = false; sauver(); rafraichirMarqueurs(); }
+            carte.flyTo(versLatLng(l.x, l.y), 1.5);
+            marqueurs.get(l.id)?.openPopup();
+            document.body.classList.remove("panneau-ouvert");
+          });
+          sous.appendChild(item);
+        }
+        li.appendChild(sous);
+      }
       ulCats.appendChild(li);
     }
   }
@@ -134,7 +165,7 @@ const L$ = window.L;
   const masquerTrouves = document.getElementById("masquer-trouves");
   masquerTrouves.checked = etat.masquerTrouves;
   masquerTrouves.addEventListener("change", () => { etat.masquerTrouves = masquerTrouves.checked; sauver(); rafraichirMarqueurs(); });
-  recherche.addEventListener("input", rafraichirMarqueurs);
+  recherche.addEventListener("input", rafraichir);
   document.getElementById("tout-afficher").onclick = () => { etat.masquees = []; sauver(); rafraichir(); };
   document.getElementById("tout-masquer").onclick = () => { etat.masquees = donnees.categories.map((c) => c.id); sauver(); rafraichir(); };
 
@@ -167,8 +198,10 @@ const L$ = window.L;
   const modeAjout = document.getElementById("mode-ajout");
   modeAjout.addEventListener("change", () => document.body.classList.toggle("mode-ajout", modeAjout.checked));
   const dlg = document.getElementById("dialogue-ajout");
-  const sel = dlg.querySelector("select");
+  const sel = dlg.querySelector('select[name="categorie"]');
   sel.innerHTML = donnees.categories.map((c) => `<option value="${c.id}">${echap(c.nom)}</option>`).join("");
+  const selRegion = dlg.querySelector('select[name="region"]');
+  selRegion.innerHTML = '<option value="">—</option>' + (donnees.regions || []).map((r) => `<option>${echap(r)}</option>`).join("");
   let pointEnCours = null;
   carte.on("click", (e) => {
     if (!modeAjout.checked) return;
@@ -185,6 +218,7 @@ const L$ = window.L;
       categorie: f.categorie.value,
       nom: f.nom.value.trim(),
       description: f.description.value.trim(),
+      region: f.region.value || undefined,
       ...pointEnCours,
     });
     sauver(); rafraichir();

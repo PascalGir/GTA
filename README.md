@@ -6,12 +6,12 @@ Site perso pour suivre ma progression dans GTA 6 : carte de Leonida, marqueurs �
 
 ## Utilisation
 - Clique sur un marqueur puis coche **Trouvé / terminé**.
-- Clique sur une catégorie dans le panneau pour l'afficher ou la masquer.
+- Clique sur la **pastille** d'une catégorie pour l'afficher ou la masquer sur la carte, et sur son **nom** pour ouvrir sa liste à cocher (pratique pour les éléments qui n'ont pas encore de position, comme les armes uniques).
 - **Mode ajout** : clique sur la carte pour créer ton propre marqueur (enregistré dans ton navigateur).
 - **Exporter / Importer** : sauvegarde ta progression dans un fichier pour la garder ou la passer sur un autre appareil.
 
 ## Ajouter des lieux pour de bon
-Les lieux sont dans [`data/lieux.json`](data/lieux.json). Chaque lieu a un `id` unique, une `categorie`, un `nom`, une `description` et une position `x` / `y` (0 à 1000, origine en haut à gauche).
+Les lieux sont dans [`data/lieux.json`](data/lieux.json). Chaque lieu a un `id` unique, une `categorie`, un `nom`, une `description` et une `region` (facultative, voir la liste `regions`) et une position `x` / `y` (0 à 1000, origine en haut à gauche). Sans `x` / `y`, le lieu apparaît seulement dans la liste du panneau.
 Astuce : crée un marqueur en mode ajout, ouvre-le et clique **Copier en JSON**, puis colle-le dans `lieux`.
 
 ## Changer la carte
